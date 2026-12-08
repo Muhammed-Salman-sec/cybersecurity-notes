@@ -1,2 +1,18 @@
-# cybersecurity-notes
-My personal notes on networking, Linux and cybersecurity
+# 🔐 Cybersecurity Notes
+
+My personal notes as I learn networking, Linux and cybersecurity.
+Each note explains a topic, how it works, the tools I used and how to defend against it.
+
+## 📑 Contents
+
+### 🌐 Networking
+- [Man-in-the-Middle (MITM) Attack](networking/mitm-attack.md)
+- [Wi-Fi Security & WPA/WPA2 Attacks](networking/wifi-security.md)
+
+### 🐧 Linux
+- [Linux File Permissions](linux/file-permissions.md)
+
+
+---
+
+> ⚠️ All techniques were practiced only in my own lab environment for educational purposes.
