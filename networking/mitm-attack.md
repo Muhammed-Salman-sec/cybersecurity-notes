@@ -14,7 +14,7 @@ The most common technique on local networks is **ARP spoofing**:
 
 ## Tools I used
 - Kali Linux
-- Aircrack-ng 
+- Arpspoof
 - Wireshark (for analyzing the captured traffic)
 
 ## What I learned
