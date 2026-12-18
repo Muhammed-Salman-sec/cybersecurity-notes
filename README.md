@@ -4,9 +4,9 @@ My personal notes as I learn cybersecurity.
 
 ## 📑 Contents:
 
-### 🌐 Networking:
-- [Man-in-the-Middle (MITM) Attack](networking/mitm-attack.md)
-- [Wi-Fi Security & WPA/WPA2 Attacks](networking/wifi-security.md)
+### Penetration test:
+- [Man-in-the-Middle (MITM) Attack](penetration-test/mitm-attack.md)
+- [Wi-Fi Security & WPA/WPA2 Attacks](penetration-test/wifi-security.md)
 
 ### 🐧 Linux:
 - [User & Group Management](linux/user-and-group-management.md)
