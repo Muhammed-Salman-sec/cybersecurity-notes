@@ -11,7 +11,9 @@ Each note explains a topic, how it works, the tools I used and how to defend aga
 
 ### 🐧 Linux
 - [Linux File Permissions](linux/file-permissions.md)
-
+  
+### Bug bounty notes
+- [Weeks 1-2 (Networking Fundamentals)](<bug bounty roadmap notes/Weeks 1-2 (Networking Fundamentals).md>)
 
 ---
 
