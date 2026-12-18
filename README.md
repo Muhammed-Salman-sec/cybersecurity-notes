@@ -10,7 +10,7 @@ Each note explains a topic, how it works, the tools I used and how to defend aga
 - [Wi-Fi Security & WPA/WPA2 Attacks](networking/wifi-security.md)
 
 ### 🐧 Linux
-
+- [User & Group Management](linux/user-and-group-management.md)
   
 ### Bug bounty notes
 - [Weeks 1-2 (Networking Fundamentals)](<bug bounty roadmap notes/Weeks 1-2 (Networking Fundamentals).md>)
