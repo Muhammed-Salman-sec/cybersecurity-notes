@@ -18,7 +18,7 @@ My personal notes as I learn cybersecurity.
 - [Permissions & Ownership](linux/permissions-and-ownership.md)
   
 ### My bug bounty roadmap notes:
-- [Weeks 1-2 (Networking Fundamentals)](<bug-bounty-roadmap-notes/Weeks 1-2 (Networking-Fundamentals).md>)
+- [(Networking Fundamentals)](<bug-bounty-roadmap-notes/Weeks 1-2 (Networking-Fundamentals).md>)
 
 ---
 
