@@ -1,32 +1,77 @@
-# Man-in-the-Middle (MITM) Attack
+# MITM (Man-in-the-Middle) Attack via ARP Spoofing
 
-## What is it?
-A Man-in-the-Middle attack happens when an attacker secretly places themselves between two devices that are communicating, such as a user and a router. The victims think they are talking directly to each other, but all traffic actually passes through the attacker. This allows the attacker to read, capture or even modify the data.
+## Overview
 
-## How does it work?
-The most common technique on local networks is **ARP spoofing**:
-- Devices on a local network use ARP (Address Resolution Protocol) to match IP addresses with MAC addresses.
-- ARP has no authentication, so devices trust any ARP reply they receive.
-- The attacker sends fake ARP replies to the victim, saying "I am the router", and to the router, saying "I am the victim".
-- Both devices update their ARP tables with the attacker's MAC address.
-- From now on, traffic between the victim and the router flows through the attacker's machine.
-- The attacker enables IP forwarding so the connection keeps working and the victim doesn't notice anything.
+**Goal:** Position the attacker's machine between a target host and the router on a local network through ARP spoofing, then intercept and inspect the target's traffic (visited sites, submitted credentials) using Wireshark.
 
-## Tools I used
-- Kali Linux
-- Arpspoof
-- Wireshark (for analyzing the captured traffic)
+## Prerequisites
 
-## What I learned
-- How easily unencrypted traffic (HTTP) can be read once an attacker is in the middle.
-- Why ARP is a weak point: it was designed for trust, not security.
-- That HTTPS makes captured traffic mostly unreadable, which shows how important encryption is.
+- Attacker and target must be on the **same local network**.
+- `dsniff` (provides `arpspoof`) and **Wireshark** installed.
+- Root/administrative privileges (required for ARP spoofing and enabling IP forwarding).
+- Perform this only in an authorized lab environment or with explicit, written permission.
 
-## How to defend against it
-- **Use encryption:** HTTPS, VPNs and SSH protect data even if it is intercepted.
-- **Dynamic ARP Inspection (DAI):** Network switches can validate ARP packets and block fake ones.
-- **Static ARP entries:** For critical devices like gateways, ARP entries can be set manually.
-- **Network monitoring:** Tools like Wireshark or arpwatch can detect duplicate or suspicious ARP replies.
-- **Avoid untrusted public Wi-Fi** or use a VPN when connecting to one.
+## Tools Used
 
-> ⚠️ Tested only in my own lab environment for educational purposes.
+| Tool | Purpose |
+|---|---|
+| `nmap` | Discovers live hosts on the local network to find the target's IP |
+| `arpspoof` (dsniff) | Sends forged ARP replies to poison the ARP cache of the target and router |
+| IP forwarding (kernel setting) | Allows the attacker's machine to forward traffic transparently |
+| `Wireshark` | Captures and filters the intercepted network traffic |
+
+## Step-by-Step Process
+
+**1. Discover the target machine's IP**
+```bash
+nmap 10.0.2.0/24
+```
+Scans the local subnet to find live hosts and their IP addresses, identifying the target machine.
+
+**2. Spoof the target — tell it the attacker is the router**
+```bash
+arpspoof -t <TARGET_IP> <ROUTER_IP>
+```
+Sends forged ARP replies to the target, telling it that the attacker's MAC address corresponds to the router's IP address. The target then sends its outgoing traffic to the attacker instead of the real router.
+
+**3. Spoof the router — tell it the attacker is the target (open a new terminal)**
+```bash
+arpspoof -t <ROUTER_IP> <TARGET_IP>
+```
+Does the reverse: tells the router that the attacker's MAC address corresponds to the target's IP. Together, these two commands place the attacker in the middle of both directions of the conversation (a bidirectional MITM position).
+
+**4. Enable IP forwarding (open a new terminal)**
+```bash
+echo 1 > /proc/sys/net/ipv4/ip_forward
+```
+By default, Linux drops packets that are not addressed to itself. This command tells the kernel to forward packets between the target and the router, keeping the connection working transparently. Without this step, the attack would simply cause a denial of service instead of allowing interception.
+
+**5. Capture and inspect traffic**
+```text
+Open Wireshark → select interface eth0
+
+Filter: arp
+  → confirms the spoofed ARP packets are passing through (verifies the attack is working)
+
+Filter: http
+  → shows which websites/pages the target device is visiting
+
+Filter: http.request.method == "POST"
+  → isolates packets that may contain submitted user credentials (login forms, etc.)
+```
+
+## Important Notes
+
+- This technique works against **plain HTTP traffic**. Properly configured HTTPS traffic is encrypted, so the request bodies and credentials are not visible this way — only the fact that a connection happened (and, with some tools, the SNI/hostname).
+- If IP forwarding is not enabled correctly, the target will lose connectivity instead of having its traffic intercepted.
+
+## Mitigation / Defense
+
+- Enable **Dynamic ARP Inspection (DAI)** on managed switches to drop forged ARP replies.
+- Enforce **HTTPS everywhere** (and HSTS) so credentials are not exposed even if traffic is intercepted.
+- Use static ARP entries for critical hosts, or ARP-spoofing detection tools (e.g. `arpwatch`).
+- Use a VPN when on untrusted networks.
+
+## Disclaimer
+
+Perform this only in an authorized lab environment or with explicit, written permission. Intercepting network traffic without consent is illegal in most jurisdictions.
