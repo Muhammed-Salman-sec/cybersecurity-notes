@@ -7,6 +7,7 @@ My personal notes as I learn cybersecurity.
 ### Penetration test:
 - [Man-in-the-Middle (MITM) Attack](penetration-test/mitm-attack.md)
 - [Wi-Fi Security & WPA/WPA2 Attacks](penetration-test/wifi-security.md)
+- [Storm-Breaker-Ngrok-Lab-Report](storm-breaker-ngrok-lab-report.md)
 
 ### 🐧 Linux:
 - [User & Group Management](linux/user-and-group-management.md)
@@ -20,6 +21,7 @@ My personal notes as I learn cybersecurity.
 ### My bug bounty roadmap notes:
 - [(Networking Fundamentals)](<bug-bounty-roadmap-notes/(Networking-Fundamentals).md>)
 - [HTML](<bug-bounty-roadmap-notes/HTML.md>)
+- [JS](<bug-bounty-roadmap-notes/JS.md>)
 
 ---
 
